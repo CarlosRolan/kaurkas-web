@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROTM · Los Kaurkas</title>
+<meta name="description" content="ROTM: elige tu subraza Kaurka. Tiemblatierras, Escamaduras o Sonrientes. Lore, gameplay y creador de personaje.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root { --accent:#e04730; --glow:#e0473055; --deep:#1a0806; --bg:#0b0807; --text:#ece6df; --muted:#9a918a; }
+* { box-sizing:border-box; margin:0; }
+html { scroll-behavior:smooth; }
+body { background:var(--bg); color:var(--text); font:16px/1.6 Inter,system-ui,sans-serif; transition:background .6s; }
+body::before { content:""; position:fixed; inset:0; z-index:-1; transition:background .6s;
+  background:radial-gradient(ellipse 80% 60% at 70% 20%, var(--glow), transparent 70%),
+             linear-gradient(160deg, var(--deep), var(--bg) 60%); }
+h1,h2,h3 { font-family:Cinzel,serif; letter-spacing:.04em; }
+a { color:inherit; }
+.wrap { max-width:1100px; margin:auto; padding:0 24px; }
+nav { position:sticky; top:0; z-index:10; backdrop-filter:blur(10px); background:#0b080799; border-bottom:1px solid #ffffff12; }
+nav .wrap { display:flex; align-items:center; justify-content:space-between; height:60px; }
+nav b { font-family:Cinzel,serif; font-size:1.3rem; color:var(--accent); transition:color .6s; }
+nav a { text-decoration:none; color:var(--muted); margin-left:22px; font-size:.9rem; }
+nav a:hover { color:var(--text); }
+.hero { min-height:min(78vh,720px); display:grid; align-content:center; gap:18px; }
+.hero small { color:var(--accent); text-transform:uppercase; letter-spacing:.3em; font-weight:600; transition:color .6s; }
+.hero h1 { font-size:clamp(3rem,9vw,6.5rem); line-height:1; font-weight:900; }
+.hero p { max-width:560px; color:var(--muted); font-size:1.1rem; }
+.btn { display:inline-block; padding:14px 30px; background:var(--accent); color:#0b0807; font-weight:600;
+  text-decoration:none; clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%); transition:background .6s, transform .2s; }
+.btn:hover { transform:translateY(-2px); }
+section { padding:80px 0; }
+section > .wrap > h2 { font-size:2.2rem; margin-bottom:28px; }
+.tabs { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:40px; }
+.tab { all:unset; cursor:pointer; padding:22px; border:1px solid #ffffff18; background:#ffffff06; transition:.3s; }
+.tab:hover { background:#ffffff0d; }
+.tab[aria-selected=true] { border-color:var(--c); box-shadow:0 0 30px -8px var(--c), inset 0 0 0 1px var(--c); }
+.tab:focus-visible { outline:2px solid var(--c); outline-offset:3px; }
+.tab h3 { color:var(--c); font-size:1.3rem; }
+.tab span { color:var(--muted); font-size:.85rem; }
+.race { display:grid; grid-template-columns:1.1fr 1fr; gap:40px; align-items:start; }
+.emblem { aspect-ratio:1; position:relative; display:grid; place-items:center; }
+.emblem svg { width:100%; height:100%; filter:drop-shadow(0 0 40px var(--glow)); }
+.emblem svg polygon { transition:fill .6s; }
+.epithet { color:var(--accent); font-family:Cinzel,serif; font-size:1.1rem; transition:color .6s; }
+.race h2 { font-size:clamp(2.2rem,5vw,3.4rem); line-height:1.1; margin:6px 0 18px; }
+.lore p { margin-bottom:14px; color:#d6cfc7; }
+.lore b { color:var(--accent); transition:color .6s; }
+.stats { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:22px; }
+.stat { padding:14px 16px; border-left:3px solid var(--accent); background:#ffffff08; transition:border-color .6s; }
+.stat small { display:block; color:var(--muted); font-size:.75rem; text-transform:uppercase; letter-spacing:.12em; }
+.videos { display:grid; grid-template-columns:2fr 1fr; gap:16px; }
+.video { position:relative; aspect-ratio:16/9; background:#000 linear-gradient(135deg,var(--deep),#000); border:1px solid #ffffff14; overflow:hidden; }
+.video video[hidden] { display:none; }
+.video video { width:100%; height:100%; object-fit:cover; display:block; }
+.video .soon { position:absolute; inset:0; display:grid; place-content:center; text-align:center; gap:6px; color:var(--muted); }
+.video .soon b { font-family:Cinzel,serif; color:var(--accent); font-size:1.2rem; }
+.video .label { position:absolute; left:12px; bottom:10px; font-size:.8rem; background:#000a; padding:3px 10px; }
+.side { display:grid; gap:16px; }
+.creator { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:18px; }
+.group { padding:18px; background:#ffffff06; border:1px solid #ffffff12; }
+.group h3 { font-family:Inter,sans-serif; font-size:.8rem; text-transform:uppercase; letter-spacing:.14em; color:var(--muted); margin-bottom:12px; }
+.chips { display:flex; flex-wrap:wrap; gap:8px; }
+.chip { all:unset; cursor:pointer; padding:6px 12px; font-size:.85rem; border:1px solid #ffffff22; transition:.2s; }
+.chip:hover { border-color:var(--accent); }
+.chip[aria-pressed=true] { background:var(--accent); color:#0b0807; border-color:var(--accent); }
+.chip:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.swatch { width:30px; height:30px; padding:0; border-radius:50%; }
+.swatch[aria-pressed=true] { box-shadow:0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
+input[type=range] { width:100%; accent-color:var(--accent); }
+.slider { margin-bottom:10px; font-size:.85rem; }
+.slider div { display:flex; justify-content:space-between; color:var(--muted); font-size:.75rem; }
+.note { color:var(--muted); font-size:.9rem; margin-top:18px; }
+.compare { width:100%; border-collapse:collapse; font-size:.92rem; }
+.compare th, .compare td { padding:12px 10px; border-bottom:1px solid #ffffff12; text-align:left; vertical-align:top; }
+.compare thead th { font-family:Cinzel,serif; font-size:1rem; }
+.compare tbody th { color:var(--muted); font-weight:600; white-space:nowrap; }
+footer { padding:40px 0; color:var(--muted); font-size:.85rem; border-top:1px solid #ffffff12; }
+@media (max-width:800px) {
+  .race, .videos { grid-template-columns:1fr; }
+  .tabs { grid-template-columns:1fr; }
+  nav a { display:none; }
+  .table-wrap { overflow-x:auto; }
+}
+@media (prefers-reduced-motion:reduce) { * { transition:none !important; } html { scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>ROTM</b><div><a href="#razas">Razas</a><a href="#gameplay">Gameplay</a><a href="#creador">Creador</a><a href="#comparativa">Comparativa</a></div></div></nav>
+
+<header class="hero wrap">
+  <small>Action RPG · Tercera persona</small>
+  <h1>Los Kaurkas</h1>
+  <p>Hombres lagarto que escapan de las profundidades hacia la superficie. Un mundo oscuro y brutal. Tres subrazas. Elige la tuya.</p>
+  <div><a class="btn" href="#razas">Elige tu raza</a></div>
+</header>
+
+<main>
+<section id="razas"><div class="wrap">
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <article class="race" id="race" role="tabpanel" aria-live="polite">
+    <div class="emblem" aria-hidden="true">
+      <svg viewBox="0 0 200 200" id="emblem"></svg>
+    </div>
+    <div>
+      <div class="epithet" id="epithet"></div>
+      <h2 id="name"></h2>
+      <div class="lore" id="lore"></div>
+      <div class="stats" id="stats"></div>
+    </div>
+  </article>
+</div></section>
+
+<section id="gameplay"><div class="wrap">
+  <h2>Gameplay</h2>
+  <div class="videos" id="videos"></div>
+</div></section>
+
+<section id="creador"><div class="wrap">
+  <h2>Creador de personaje</h2>
+  <div class="creator" id="creator"></div>
+  <p class="note" id="creatorNote"></p>
+</div></section>
+
+<section id="comparativa"><div class="wrap">
+  <h2>Comparativa</h2>
+  <div class="table-wrap"><table class="compare" id="compare"></table></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">ROTM · Prototipo en desarrollo con Godot. Todo lo que ves puede cambiar.</div></footer>
+
+<script>
+// Texts and options come from the rotm repo: data/i18n/strings.json (es), data/races/*.tres, data/palettes/hardscales.json.
+const RACES = [
+  { id:"earthshakers", name:"Tiemblatierras", epithet:"Los más grandes de los Kaurkas",
+    accent:"#db9447", deep:"#1c1006", height:"2,0 – 2,3 m", strength:"Fuerza y resistencia", diet:"Omnívoros", temper:"Calmado",
+    lore:["Moles de hueso ancho y piel gruesa, cubiertas por las escamas más duras de su pueblo y por placas óseas que, en su máxima expresión, crecen hasta formar una <b>corona de hueso</b>.",
+          "Caminan sobre piernas como pilares y pies de elefante, con el peso siempre abajo y la cabeza hundida entre los hombros. Su temperamento es tan calmado como pesado su paso.",
+          "Son la única subraza <b>omnívora</b>: sus dientes, pequeños y separados como los de un pato, asoman apenas por los lados de la boca."],
+    sliders:[["Peso","Fino","Pesado"],["Definición","Barrigón","Definido"],["Escamas","Pocas","Muchas"]],
+    groups:[["Personalidad",["Normal","Alternativa"]],["Colmillos",["Nada","Cortos","Largos"]],["Cresta",["Nada","Corona ósea","Láminas"]],
+            ["Nudillos",["Nada","Romos","Puntas"]],["Lomo",["Nada","Placas","Púas"]],["Pack de placas",["Nada","Armadillo","Caparazón","Manto"]]],
+    note:"Los colores de los Tiemblatierras llegan pronto." },
+  { id:"hardscales", name:"Escamaduras", epithet:"El depredador alfa",
+    accent:"#e04730", deep:"#1e0805", height:"1,9 – 2,1 m", strength:"Velocidad y mucho daño", diet:"Carnívoros", temper:"Depredador",
+    lore:["Menos voluminosos que un Tiemblatierra, pero con una musculatura tan compacta que son aún más fuertes de lo que aparentan.",
+          "Todo su cuerpo es un arma: manos de cinco dedos con uñas alargadas, mandíbula de cazador y un cráneo protegido por hueso, con una <b>cresta sutil</b> encima. Otra cresta, robusta, les recorre la espalda hasta la nuca.",
+          "Rápidos y letales, se mueven ligeramente inclinados hacia delante, sin perder nunca de vista a su presa."],
+    sliders:[["Dieta","Seco","Fuerte"],["Hueso","Poco","Mucho"]],
+    groups:[["Personalidad",["Ególatra","Intransigente","Implacable","Sádico","Cruel"]],
+            ["Destino",["Estándar","Gran placa","Cráneo","Cresta","Mosaico","Corona"]],["Lomo",["Nada","Placas"]],["Ojos",["Lisos","Rasgados"]],
+            ["Accesorios",["Cuerno de nariz","Cuernos de mandíbula"],true],["Recuerdos",["Grieta en la cresta","Zarpazos en el pecho","Tajos en la espalda"],true]],
+    colors:[["Color escamas",[["Turquesa","#2fa79b"],["Azul hechizado","#2a86c8"],["Blanco","#c9cdc2"],["Verde militar","#4e5c2c"]]],
+            ["Color vientre",[["Pálido","#d8cfae"],["Púrpura oscuro","#4d2b63"],["Lima","#86b82c"]]],
+            ["Color hueso",[["Hueso deslucido","#b8ab8c"],["Negro","#1b191d"],["Verdoso","#93a56f"]]],
+            ["Color ojos",[["Naranja","#e0791a"],["Verde podrido","#8fae22"],["Rojo negro","#7d0b10"]]]],
+    note:"" },
+  { id:"smiley_ones", name:"Sonrientes", epithet:"La sonrisa del abismo",
+    accent:"#8ce052", deep:"#0b1806", height:"1,5 – 1,8 m", strength:"Precisión a distancia y destreza", diet:"Carnívoros", temper:"Ágil de mano y mente",
+    lore:["Los más pequeños y menudos de los Kaurkas: ágiles de mano y rápidos de mente.",
+          "Sus molares son tan largos que no pueden cerrar la boca. De ahí su nombre: una <b>sonrisa macabra y permanente</b>, como la de los peces abisales, que esconde una mordida afilada y potente para su tamaño.",
+          "Lucen la cresta más exagerada de su pueblo, y las escamas de su espalda crecen tanto que suelen romperse. Con sus manos de tres dedos dominan las herramientas como nadie: arcos y armas arrojadizas."],
+    sliders:[["Cresta","Larga","Exagerada"],["Escamas rotas","Pocas","Destrozadas"],["Sonrisa","Contenida","Abismal"]],
+    groups:[["Color escamas",["Oliva","Marrón","Naranja apagado"]]],
+    note:"Las opciones de los Sonrientes son propuestas: el creador de esta subraza aún está en diseño." },
+];
+const COMPARE = [["Altura",r=>r.height],["Fuerte en",r=>r.strength],["Dieta",r=>r.diet],["Temperamento",r=>r.temper],
+  ["Manos",["4 dedos, enormes","5 dedos con uñas largas","3 dedos, gran precisión"]],
+  ["Piernas",["Pilares, pie de elefante","Rodilla y talón humanos","De rapaz, con espolón"]],
+  ["Cresta",["Placa ósea, puede ser corona","Sutil, sobre el hueso","La más exagerada"]]];
+
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+// Low-poly shard emblem; the shape changes per race so each tab looks different.
+const SHAPES = {
+  earthshakers:[[100,20,165,60,100,90],[35,60,100,20,100,90],[35,60,100,90,60,170],[165,60,140,170,100,90],[60,170,100,90,140,170],[100,90,140,170,100,185]],
+  hardscales:[[100,12,140,70,100,100],[60,70,100,12,100,100],[60,70,100,100,40,150],[140,70,160,150,100,100],[40,150,100,100,100,190],[160,150,100,190,100,100]],
+  smiley_ones:[[100,8,125,55,75,55],[75,55,125,55,100,110],[45,80,75,55,100,110],[155,80,100,110,125,55],[45,80,100,110,100,180],[155,80,100,180,100,110]],
+};
+function emblem(r) {
+  $("emblem").innerHTML = SHAPES[r.id].map((p,i) =>
+    `<polygon points="${p.join(" ")}" fill="${r.accent}" fill-opacity="${.35 + (i%3)*.22}" stroke="#0b0807" stroke-width="1.5"/>`).join("");
+}
+
+function videos(r) {
+  // Drop videos/<race>-1.mp4, -2.mp4, -3.mp4 into the repo and they replace the "próximamente" slots.
+  const slot = (n, label) => `<div class="video">
+      <video src="videos/${r.id}-${n}.mp4" muted loop playsinline controls preload="metadata" hidden
+        onloadeddata="this.hidden=false;this.nextElementSibling.remove()"></video>
+      <div class="soon"><b>Próximamente</b><span>Gameplay de los ${esc(r.name)}</span></div>
+      <span class="label">${label}</span></div>`;
+  $("videos").innerHTML = slot(1,"Combate") + `<div class="side">${slot(2,"Exploración")}${slot(3,"Creador")}</div>`;
+}
+
+function creator(r) {
+  const sliders = r.sliders.length ? `<div class="group"><h3>Cuerpo</h3>${r.sliders.map(([n,a,b]) =>
+    `<label class="slider">${esc(n)}<input type="range" min="0" max="100" value="50" aria-label="${esc(n)}"><div><span>${esc(a)}</span><span>${esc(b)}</span></div></label>`).join("")}</div>` : "";
+  const groups = r.groups.map(([title, opts, multi]) => `<div class="group"><h3>${esc(title)}</h3><div class="chips" data-multi="${!!multi}">${
+    opts.map((o,i) => `<button class="chip" aria-pressed="${!multi && i===0}">${esc(o)}</button>`).join("")}</div></div>`).join("");
+  const colors = (r.colors||[]).map(([title, opts]) => `<div class="group"><h3>${esc(title)}</h3><div class="chips" data-multi="false">${
+    opts.map(([n,hex],i) => `<button class="chip swatch" style="background:${hex}" title="${esc(n)}" aria-label="${esc(n)}" aria-pressed="${i===0}"></button>`).join("")}</div></div>`).join("");
+  $("creator").innerHTML = sliders + groups + colors;
+  $("creatorNote").textContent = r.note;
+}
+
+$("creator").addEventListener("click", e => {
+  const chip = e.target.closest(".chip"); if (!chip) return;
+  const box = chip.parentElement;
+  if (box.dataset.multi === "true") chip.setAttribute("aria-pressed", chip.getAttribute("aria-pressed") !== "true");
+  else box.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === chip));
+});
+
+function select(id) {
+  const r = RACES.find(x => x.id === id) || RACES[1];
+  const s = document.documentElement.style;
+  s.setProperty("--accent", r.accent); s.setProperty("--glow", r.accent + "40"); s.setProperty("--deep", r.deep);
+  document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", t.dataset.id === r.id));
+  $("epithet").textContent = r.epithet; $("name").textContent = r.name;
+  $("lore").innerHTML = r.lore.map(p => `<p>${p}</p>`).join("");
+  $("stats").innerHTML = [["Altura",r.height],["Fuerte en",r.strength],["Dieta",r.diet],["Temperamento",r.temper]]
+    .map(([k,v]) => `<div class="stat"><small>${k}</small>${esc(v)}</div>`).join("");
+  emblem(r); videos(r); creator(r);
+  history.replaceState(null, "", "#" + r.id);
+}
+
+$("tabs").innerHTML = RACES.map(r => `<button class="tab" role="tab" data-id="${r.id}" style="--c:${r.accent}"><h3>${r.name}</h3><span>${r.epithet}</span></button>`).join("");
+$("tabs").addEventListener("click", e => { const t = e.target.closest(".tab"); if (t) select(t.dataset.id); });
+$("compare").innerHTML = `<thead><tr><th></th>${RACES.map(r => `<th style="color:${r.accent}">${r.name}</th>`).join("")}</tr></thead><tbody>${
+  COMPARE.map(([k,f]) => `<tr><th>${k}</th>${RACES.map((r,i) => `<td>${esc(typeof f === "function" ? f(r) : f[i])}</td>`).join("")}</tr>`).join("")}</tbody>`;
+select(location.hash.slice(1));
+</script>
+</body>
+</html>
