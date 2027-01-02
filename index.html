@@ -10,6 +10,7 @@
 <style>
 :root { --accent:#e04730; --glow:#e0473055; --deep:#1a0806; --bg:#0b0807; --text:#ece6df; --muted:#9a918a; }
 * { box-sizing:border-box; margin:0; }
+[hidden] { display:none !important; }
 html { scroll-behavior:smooth; }
 body { background:var(--bg); color:var(--text); font:16px/1.6 Inter,system-ui,sans-serif; transition:background .6s; }
 body::before { content:""; position:fixed; inset:0; z-index:-1; transition:background .6s;
@@ -43,6 +44,14 @@ section > .wrap > h2 { font-size:2.2rem; margin-bottom:28px; }
 .emblem { aspect-ratio:1; position:relative; display:grid; place-items:center; }
 .emblem svg { width:100%; height:100%; filter:drop-shadow(0 0 40px var(--glow)); }
 .emblem svg polygon { transition:fill .6s; }
+.emblem img { width:100%; height:100%; object-fit:contain; filter:drop-shadow(0 0 40px var(--glow)); }
+.custom { display:grid; grid-template-columns:1.4fr 1fr; gap:28px; align-items:start; }
+.frame { position:relative; aspect-ratio:1; background:radial-gradient(circle at 50% 40%,#db944733,#000 75%); border:1px solid #ffffff14; }
+.frame img { width:100%; height:100%; object-fit:contain; display:block; }
+.frame figcaption { position:absolute; left:12px; bottom:10px; font-size:.85rem; background:#000a; padding:3px 10px; }
+.frame .soon { position:absolute; inset:0; display:grid; place-content:center; color:#db9447; font-family:Cinzel,serif; }
+.custom .group { margin-bottom:14px; }
+@media (max-width:800px) { .custom { grid-template-columns:1fr; } }
 .epithet { color:var(--accent); font-family:Cinzel,serif; font-size:1.1rem; transition:color .6s; }
 .race h2 { font-size:clamp(2.2rem,5vw,3.4rem); line-height:1.1; margin:6px 0 18px; }
 .lore p { margin-bottom:14px; color:#d6cfc7; }
@@ -100,8 +109,9 @@ footer { padding:40px 0; color:var(--muted); font-size:.85rem; border-top:1px so
 <section id="razas"><div class="wrap">
   <div class="tabs" role="tablist" id="tabs"></div>
   <article class="race" id="race" role="tabpanel" aria-live="polite">
-    <div class="emblem" aria-hidden="true">
-      <svg viewBox="0 0 200 200" id="emblem"></svg>
+    <div class="emblem">
+      <svg viewBox="0 0 200 200" id="emblem" aria-hidden="true"></svg>
+      <img id="shot" alt="" hidden onload="this.hidden=false;$('emblem').style.display='none'" onerror="this.hidden=true;$('emblem').style.display=''">
     </div>
     <div>
       <div class="epithet" id="epithet"></div>
@@ -115,6 +125,16 @@ footer { padding:40px 0; color:var(--muted); font-size:.85rem; border-top:1px so
 <section id="gameplay"><div class="wrap">
   <h2>Gameplay</h2>
   <div class="videos" id="videos"></div>
+</div></section>
+
+<section id="personalizacion" style="--accent:#db9447"><div class="wrap">
+  <h2>Personalización</h2>
+  <p class="note" style="margin:-14px 0 24px">Así cambia un Tiemblatierra según lo que eliges en el creador del juego.</p>
+  <div class="custom">
+    <figure class="frame"><img id="customShot" alt=""><figcaption id="customCap"></figcaption>
+      <div class="soon" id="customSoon" hidden><b>Captura pendiente</b></div></figure>
+    <div id="customOpts"></div>
+  </div>
 </div></section>
 
 <section id="creador"><div class="wrap">
@@ -206,6 +226,21 @@ function creator(r) {
   $("creatorNote").textContent = r.note;
 }
 
+// Earthshaker viewer: one screenshot per combination, shots/earthshakers/crest-<c>_plates-<p>.png (0 = none).
+const CUSTOM = [["crest","Cresta",["Sin cresta","Corona ósea","Láminas"]],["plates","Escamas",["Sin placas","Armadillo","Caparazón"]]];
+const pick = { crest:1, plates:1 };
+function custom() {
+  $("customOpts").innerHTML = CUSTOM.map(([k,t,opts]) => `<div class="group"><h3>${t}</h3><div class="chips">${
+    opts.map((o,i) => `<button class="chip" data-k="${k}" data-i="${i}" aria-pressed="${pick[k]===i}">${o}</button>`).join("")}</div></div>`).join("");
+  const cap = CUSTOM.map(([k,,opts]) => opts[pick[k]]).join(" · ");
+  $("customCap").textContent = cap; $("customShot").alt = "Tiemblatierra: " + cap;
+  $("customShot").src = `shots/earthshakers/crest-${pick.crest}_plates-${pick.plates}.png`;
+}
+$("customShot").onload = () => { $("customSoon").hidden = true; $("customShot").hidden = false; };
+$("customShot").onerror = () => { $("customSoon").hidden = false; $("customShot").hidden = true; };
+$("customOpts").addEventListener("click", e => { const c = e.target.closest(".chip"); if (c) { pick[c.dataset.k] = +c.dataset.i; custom(); } });
+custom();
+
 $("creator").addEventListener("click", e => {
   const chip = e.target.closest(".chip"); if (!chip) return;
   const box = chip.parentElement;
@@ -223,6 +258,7 @@ function select(id) {
   $("stats").innerHTML = [["Altura",r.height],["Fuerte en",r.strength],["Dieta",r.diet],["Temperamento",r.temper]]
     .map(([k,v]) => `<div class="stat"><small>${k}</small>${esc(v)}</div>`).join("");
   emblem(r); videos(r); creator(r);
+  $("shot").alt = "Modelo de un " + r.name.replace(/s$/, ""); $("shot").src = `shots/${r.id}.png`;
   history.replaceState(null, "", "#" + r.id);
 }
 
